@@ -1,0 +1,13 @@
+{
+  "name": "Ça se dégrade",
+  "description": "Licorne chromatique : échelles de teintes 050→900 depuis une couleur (OKLCH), contrastes WCAG, ajustement manuel, tokens de fondation, couleurs de bibliothèque, pastilles en composants et export DTCG.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": [
+    "content:read",
+    "content:write",
+    "library:write",
+    "allow:localstorage"
+  ]
+}

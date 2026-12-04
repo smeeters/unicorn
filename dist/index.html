@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ça se dégrade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div class="plugin">
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Ça se dégrade</h1>
+  </header>
+
+  <main>
+    <section class="state" aria-label="Teinte de base">
+      <div class="top">
+        <button class="base-swatch" id="c-swatch" type="button" aria-label="Ouvrir le sélecteur de couleur"></button>
+        <input type="color" id="c-pick" tabindex="-1" aria-hidden="true">
+        <div class="grow"><input class="input hex" id="c-hex" aria-label="Couleur de base (hexadécimal)" value="#2563EB" maxlength="7" spellcheck="false"></div>
+        <button class="btn ghost" type="button" id="c-sel" title="Reprendre la couleur du calque sélectionné">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+          Sélection
+        </button>
+      </div>
+      <div class="two">
+        <div class="field"><label for="c-name">Nom de la teinte</label><input class="input" id="c-name" value="brand" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="c-set">Set de tokens</label><input class="input" id="c-set" value="primitives" list="sets-list" autocomplete="off"><datalist id="sets-list"></datalist></div>
+      </div>
+      <fieldset class="opts">
+        <legend class="sr">Destination des nuances</legend>
+        <label class="row-check"><input type="checkbox" id="opt-tokens" checked> Créer les tokens</label>
+        <label class="row-check"><input type="checkbox" id="opt-colors"> Ajouter aux couleurs de la bibliothèque</label>
+        <label class="row-check"><input type="checkbox" id="opt-pills"> Créer les pastilles (composants sur le canvas)</label>
+        <label class="row-check"><input type="checkbox" id="tok-overwrite"> Écraser l'existant</label>
+      </fieldset>
+      <p class="hint" id="c-err" role="alert" hidden></p>
+    </section>
+
+    <div class="notice" id="legacy" role="alert" hidden>
+      <p><b id="legacy-n"></b> un ancien nom à 2 chiffres (<code>color.nom.50</code>). La convention est sur 3 chiffres (<code>050</code>).</p>
+      <p>Penpot ne met pas à jour les calques déjà liés à l'ancien nom : après le renommage, ré-appliquez le token sur ces calques.</p>
+      <div class="notice-actions">
+        <button class="btn lit small" type="button" id="legacy-go">Renommer en 050</button>
+        <button class="btn ghost small" type="button" id="legacy-skip">Plus tard</button>
+      </div>
+    </div>
+
+    <ol class="scale" id="scale" aria-label="Échelle générée"></ol>
+
+    <div class="summary" id="summary"></div>
+    <p class="legend">AAA ≥ 7 · AA ≥ 4,5 · Gros ≥ 3 (texte de 24 px et plus)</p>
+  </main>
+
+  <footer>
+    <p id="foot-info"></p>
+    <button class="btn ghost" id="copy-css" type="button" title="Copier les variables CSS">CSS</button>
+    <button class="btn ghost" id="copy-json" type="button" title="Copier le JSON (DTCG)">JSON</button>
+    <button class="btn lit" id="tok-create" type="button">Créer les tokens</button>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
