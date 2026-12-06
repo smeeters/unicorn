@@ -19,7 +19,7 @@ Plugin Penpot : à partir d'**une seule couleur de base**, génère une échelle
 Dans Penpot : **Menu principal → Plugins → Gérer les plugins**, puis coller :
 
 ```
-https://smeeters.github.io/unicorn/docs/manifest.json
+https://smeeters.github.io/unicorn/manifest.json
 ```
 
 ## Développement
