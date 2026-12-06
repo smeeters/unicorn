@@ -1,0 +1,13 @@
+{
+  "name": "It Fades",
+  "description": "Generate balanced 050–900 color scales from one base color (OKLCH), check WCAG contrast, create color tokens, library colors and swatch components, export DTCG JSON.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": [
+    "content:read",
+    "content:write",
+    "library:write",
+    "allow:localstorage"
+  ]
+}

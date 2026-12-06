@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>It Fades</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div class="plugin">
+  <header>
+    <img src="/icon.png" alt="">
+    <h1 data-i18n="app.title">It Fades</h1>
+    <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" id="lang-fr" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="state" data-i18n-aria="base.section" aria-label="Base hue">
+      <div class="top">
+        <button class="base-swatch" id="c-swatch" type="button" data-i18n-aria="base.open" aria-label="Open the color picker"></button>
+        <input type="color" id="c-pick" tabindex="-1" aria-hidden="true">
+        <div class="grow"><input class="input hex" id="c-hex" data-i18n-aria="base.hexLabel" aria-label="Base color (hexadecimal)" value="#2563EB" maxlength="7" spellcheck="false"></div>
+        <button class="btn ghost" type="button" id="c-sel" data-i18n-title="base.fromSelTip" title="Use the color of the selected layer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-i18n="base.fromSel">Selection</span>
+        </button>
+      </div>
+      <div class="two">
+        <div class="field"><label for="c-name" data-i18n="field.name">Hue name</label><input class="input" id="c-name" value="brand" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="c-set" data-i18n="field.set">Token set</label><input class="input" id="c-set" value="primitives" list="sets-list" autocomplete="off"><datalist id="sets-list"></datalist></div>
+      </div>
+      <fieldset class="opts">
+        <legend class="sr" data-i18n="opts.legend">Where to add the shades</legend>
+        <label class="row-check"><input type="checkbox" id="opt-tokens" checked> <span data-i18n="opts.tokens">Create tokens</span></label>
+        <label class="row-check"><input type="checkbox" id="opt-colors"> <span data-i18n="opts.colors">Add to library colors</span></label>
+        <label class="row-check"><input type="checkbox" id="opt-pills"> <span data-i18n="opts.pills">Create pills (components on the canvas)</span></label>
+        <label class="row-check"><input type="checkbox" id="tok-overwrite"> <span data-i18n="opts.overwrite">Overwrite existing</span></label>
+      </fieldset>
+      <p class="hint" id="c-err" role="alert" hidden></p>
+    </section>
+
+    <div class="notice" id="legacy" role="alert" hidden>
+      <p id="legacy-msg"></p>
+      <p data-i18n="legacy.warn">Penpot does not update layers already linked to the old name: after renaming, re-apply the token to those layers.</p>
+      <div class="notice-actions">
+        <button class="btn lit small" type="button" id="legacy-go" data-i18n="legacy.rename">Rename to 050</button>
+        <button class="btn ghost small" type="button" id="legacy-skip" data-i18n="legacy.later">Later</button>
+      </div>
+    </div>
+
+    <ol class="scale" id="scale" data-i18n-aria="scale.aria" aria-label="Generated scale"></ol>
+
+    <div class="summary" id="summary"></div>
+    <p class="legend" data-i18n="legend">AAA ≥ 7 · AA ≥ 4.5 · Large ≥ 3 (text of 24 px and larger)</p>
+  </main>
+
+  <footer>
+    <p id="foot-info"></p>
+    <button class="btn ghost" id="copy-css" type="button" data-i18n="foot.css" data-i18n-title="foot.cssTip" title="Copy CSS variables">CSS</button>
+    <button class="btn ghost" id="copy-json" type="button" data-i18n="foot.json" data-i18n-title="foot.jsonTip" title="Copy JSON (DTCG)">JSON</button>
+    <button class="btn lit" id="tok-create" type="button">Create tokens</button>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
