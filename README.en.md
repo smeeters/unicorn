@@ -19,7 +19,7 @@ Penpot plugin: from **a single base color**, generates a balanced **050 → 900*
 In Penpot: **Main menu → Plugins → Manage plugins**, then paste:
 
 ```
-https://smeeters.github.io/unicorn/manifest.json
+https://smeeters.github.io/unicorn/docs/manifest.json
 ```
 
 ## Development
